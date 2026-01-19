@@ -1,3 +1,8 @@
 1) SELECT * FROM public.clienti WHERE nome = 'Mario'
 2) SELECT nome,cognome FROM public.clienti WHERE anno_di_nascita = 1982
-3)
+3) SELECT count(*) FROM public.fatture WHERE iva = 20.00 group by tipologia
+4) SELECT * FROM prodotti WHERE EXTRACT(YEAR FROM data_attivazione) = 2017 and in_produzione = true or in_commercio = true
+5) SELECT * FROM fatture join clienti on fatture.id_cliente = clienti.numero_cliente where importo < 1000
+6) SELECT numero_fattura,importo,iva,data_fattura,denominazione FROM fatture join fornitori on fatture.numero_fornitore = fornitori.numero_fornitore
+7) SELECT EXTRACT(YEAR FROM data_fattura), count(*) FROM public.fatture WHERE iva = 20.00 group by EXTRACT(YEAR FROM data_fattura)
+8)SELECT EXTRACT(YEAR FROM data_fattura), count(*),sum(importo) FROM public.fatture group by EXTRACT(YEAR FROM data_fattura)
